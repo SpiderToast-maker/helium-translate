@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Page Translator · Settings</title><link rel="stylesheet" href="options.css"></head>
+<body>
+<main>
+  <h1>Page Translator</h1>
+
+  <section>
+    <h2>Translate to</h2>
+    <select id="target"></select>
+  </section>
+
+  <section>
+    <h2>Always translate these languages</h2>
+    <p class="muted">Pages in these languages translate by themselves when they open.</p>
+    <div class="chips" id="alwaysLangs"></div>
+    <div class="add"><select id="addLang"></select><button id="addLangBtn">Add</button></div>
+  </section>
+
+  <section>
+    <h2>Sites</h2>
+    <h3>Always translate</h3><div class="chips" id="alwaysSites"></div>
+    <h3>Never translate</h3><div class="chips" id="neverSites"></div>
+    <p class="muted">Add sites from the toolbar popup while you're on them.</p>
+  </section>
+
+  <section>
+    <h2>Text inside images</h2>
+    <p class="muted">Reading text in pictures uses Google Gemini with your own API key (free tier at
+      <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>).
+      The image is sent to Gemini only when you ask to translate it.</p>
+    <label>Gemini API key <input type="password" id="key" placeholder="AIza…" autocomplete="off" spellcheck="false"></label>
+    <label>Model <input id="model" placeholder="gemini-flash-lite-latest" spellcheck="false"></label>
+    <div class="add"><button id="save" class="primary">Save</button><button id="test">Test key</button><span id="msg" class="muted"></span></div>
+  </section>
+</main>
+<script src="langs.js"></script>
+<script src="options.js"></script>
+</body></html>

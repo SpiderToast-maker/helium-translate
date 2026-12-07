@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header>
+    <span class="title">Translate</span>
+    <a href="#" id="opts" title="Settings">Settings</a>
+  </header>
+
+  <select id="lang" aria-label="Translate to"></select>
+
+  <button id="translate" class="primary">Translate page</button>
+  <div class="row">
+    <button id="pick">Pick section</button>
+    <button id="restore">Original</button>
+  </div>
+  <p id="status"></p>
+
+  <div id="auto" hidden>
+    <p class="detected">Detected: <span id="langName">?</span></p>
+    <label class="chk" id="alwaysLangRow"><input type="checkbox" id="alwaysLang"><span>Always translate <span id="langName2"></span></span></label>
+    <label class="chk"><input type="checkbox" id="alwaysSite"><span>Always on <span id="host"></span></span></label>
+    <label class="chk"><input type="checkbox" id="neverSite"><span>Never on <span id="host2"></span></span></label>
+  </div>
+
+  <footer>
+    <div class="keys">
+      <span><kbd id="kPage">–</kbd> page</span>
+      <span><kbd id="kPick">–</kbd> section</span>
+    </div>
+    <a href="#" id="shortcuts">Change shortcuts</a>
+    <span id="keyState"></span>
+  </footer>
+  <script src="langs.js"></script>
+  <script src="popup.js"></script>
+</body></html>

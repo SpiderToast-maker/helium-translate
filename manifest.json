@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Page Translator",
+  "version": "1.3.0",
+  "description": "Translate a whole page, a section you pick, or the text inside images, in place. Auto-translate the languages and sites you choose.",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_idle" }],
+  "options_page": "options.html",
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Translate this page", "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" } },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "toggle-translate": { "suggested_key": { "default": "Alt+Shift+T" }, "description": "Translate page / show original" },
+    "pick-section": { "suggested_key": { "default": "Alt+Shift+S" }, "description": "Pick a section to translate" }
+  }
+}
