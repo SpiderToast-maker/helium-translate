@@ -20,7 +20,13 @@ async function translateBatch(texts, tl, sl = "auto") {
   let data = await res.json();
   if (!Array.isArray(data)) data = [data];
   // sl=auto -> [[text, lang], ...]; explicit sl -> [text, ...]
-  return data.map(item => (Array.isArray(item) ? [item[0], item[1] ?? null] : [item, null]));
+  const pair = item => {
+    while (Array.isArray(item) && Array.isArray(item[0])) item = item[0];   // unwrap extra nesting
+    return Array.isArray(item) ? [String(item[0] ?? ""), item[1] ?? null] : [String(item ?? ""), null];
+  };
+  const out = data.map(pair);
+  if (out.length !== texts.length) throw new Error(`Translate API returned ${out.length} results for ${texts.length} texts`);
+  return out;
 }
 
 // ---------- Text in images: Gemini finds it (with boxes) and translates it ----------

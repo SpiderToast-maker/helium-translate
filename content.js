@@ -145,6 +145,9 @@ if (!window.__pageTranslator) {
     return units;
   }
 
+  // A long text that came back as one or two characters is a broken reply: keep the original.
+  const looksBroken = (q, html) => { const a = htmlText(q).trim(), b = htmlText(html).trim(); return a.length >= 4 && b.length <= 2 && a !== b; };
+
   async function runUnits(units, tl, onProgress) {
     const todo = [];
     for (const u of units) {
@@ -167,8 +170,9 @@ if (!window.__pageTranslator) {
         try {
           const res = await api(batch.map(u => u.q), tl);
           batch.forEach((u, k) => {
-            const html = res[k]?.[0];
-            if (html == null) return;
+            const item = res[k];
+            const html = Array.isArray(item) ? item[0] : item;       // [text, lang] or plain text
+            if (typeof html !== "string" || looksBroken(u.q, html)) return;
             if (u.apply(html)) cache.set(tl + "\u0001" + u.q, html);
             else if (u.fallback) retry.push(...u.fallback());
           });
@@ -463,7 +467,8 @@ if (!window.__pageTranslator) {
     });
     if (!block) b.querySelector('[data-a="inplace"]').remove();
     try {
-      const [[html, src]] = await api([esc(text)], tl);
+      const [first] = await api([esc(text)], tl);
+      const [html, src] = Array.isArray(first) ? first : [first, null];
       body.textContent = htmlText(html);
       b.querySelector(".__pt-lang").textContent = `${(src || "auto").toUpperCase()} → ${tl.toUpperCase()}`;
     } catch (e) { body.textContent = "Error: " + e.message; }
